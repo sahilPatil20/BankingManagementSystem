@@ -25,7 +25,7 @@ public class BankServices {
 				Account acc = new Account();
 				Sbi.createAccount(acc);
 			} else if (choice == 2) {
-				Sbi.displayAccountDetials();
+				Sbi.displayAccountDetails();
 			} else if (choice == 3) {
 				Sbi.depositMoney();
 			} else if (choice == 4) {
