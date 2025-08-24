@@ -7,7 +7,7 @@ import com.util.ScannerUtil;
 
 public class BankDatabaseServices {
 	private static BankRepository repo = new BankRepository();
-	private static int transactionID;
+	private int transactionID;
 
 	public void createAccount(Account acc) {
 		setName(acc);
@@ -25,7 +25,7 @@ public class BankDatabaseServices {
 		while (true) {
 			System.out.print("Enter your Name (First and Last): ");
 			String name = ScannerUtil.scanner.nextLine().trim();
-			if (Pattern.matches("^[A-Za-z]+\\s+[A-Za-z]+$", name)) {
+			if (Pattern.matches("^[A-Za-z]+\s+[A-Za-z]+$", name)) {
 				acc.setAccountHolderName(name);
 				break;
 			}
@@ -120,7 +120,7 @@ public class BankDatabaseServices {
 		System.out.println("Mobile Number         : " + acc.getMobNo());
 		System.out.println("Aadhar Number         : " + acc.getAadharNo());
 		System.out.println("Account Type          : " + acc.getAccountType());
-		System.out.printf("Balance               : ₹%.2f%n", acc.getBalance());
+		System.out.printf("Balance                : ₹" + acc.getBalance());
 	}
 
 	public void depositMoney() {
@@ -148,7 +148,7 @@ public class BankDatabaseServices {
 			acc.setBalance(acc.getBalance() - money);
 			addTransaction(acc, "Withdraw", money);
 			System.out.println("✅ Amount Withdrawn!");
-			System.out.printf("Available Balance: ₹%.2f%n", acc.getBalance());
+			System.out.printf("Available Balance: ₹" + acc.getBalance());
 		}
 	}
 
@@ -156,7 +156,7 @@ public class BankDatabaseServices {
 		Account acc = getAccountID();
 		if (acc == null)
 			return;
-		System.out.printf("💰 Current Balance: ₹%.2f%n", acc.getBalance());
+		System.out.printf("💰 Current Balance: ₹" + acc.getBalance());
 	}
 
 	public void addTransaction(Account acc, String type, double money) {
@@ -174,6 +174,6 @@ public class BankDatabaseServices {
 
 		System.out.println("\n--- Last Transaction ---");
 		System.out.println("ID    Amount    Type       Date");
-		System.out.printf("%d   ₹%.2f   %-10s %s%n", acc.getTransactionID(), acc.getAmount(), acc.getTransactionType(),acc.getDate());
+		System.out.printf(acc.getTransactionID()+ "     " + acc.getAmount()+ "    " + acc.getTransactionType() + "    " + acc.getDate());
 	}
 }

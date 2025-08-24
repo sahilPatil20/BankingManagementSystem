@@ -19,28 +19,34 @@ public class BankServices {
 			System.out.println("\t 7. Logout");
 			System.out.println();
 			System.out.print("Enter a choice : ");
-			int choice = ScannerUtil.scanner.nextInt();
-
-			if (choice == 1) {
-				Account acc = new Account();
-				Sbi.createAccount(acc);
-			} else if (choice == 2) {
-				Sbi.displayAccountDetails();
-			} else if (choice == 3) {
-				Sbi.depositMoney();
-			} else if (choice == 4) {
-				Sbi.withDraw();
-			} else if (choice == 5) {
-				Sbi.checkBalance();
-			} else if (choice == 6) {
-				Sbi.viewTransaction();
-			} else if (choice == 7) {
-				System.out.println("Thank you for Banking with US!!!!");
-				System.out.println("Logging Out");
-				ScannerUtil.scanner.close();
-				break;
+			String input = ScannerUtil.scanner.next();
+			if (input.matches("\\d+")) {
+			    int choice = Integer.parseInt(input);
+			    
+			    if (choice == 1) {
+					Account acc = new Account();
+					Sbi.createAccount(acc);
+				} else if (choice == 2) {
+					Sbi.displayAccountDetails();
+				} else if (choice == 3) {
+					Sbi.depositMoney();
+				} else if (choice == 4) {
+					Sbi.withDraw();
+				} else if (choice == 5) {
+					Sbi.checkBalance();
+				} else if (choice == 6) {
+					Sbi.viewTransaction();
+				} else if (choice == 7) {
+					System.out.println("Thank you for Banking with US!!!!");
+					System.out.println("Logging Out");
+					ScannerUtil.scanner.close();
+					break;
+				} else {
+					System.out.println("Please enter a VALID choice");
+				}
+			    
 			} else {
-				System.out.println("Please enter a VALID choice");
+			    System.out.println("Invalid input! Please enter a number between 1 and 7.");
 			}
 			System.out.println();
 		}

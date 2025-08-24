@@ -18,7 +18,6 @@ public class BankRepository {
 		System.out.print("Set your Account Pin : \n Enter any 4 digit number : ");
 		int pin = ScannerUtil.scanner.nextInt(); 
 		acc.setPin(pin);
-		System.out.println("Account Created Successfully!!!");
 	}
 
 	public Account getObject(String accNo) {
@@ -54,7 +53,6 @@ public class BankRepository {
 				
 			}
 		}
-		System.out.println("Account Not Found!!");
 		return null;
 	}
 
