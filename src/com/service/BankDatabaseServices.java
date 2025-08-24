@@ -21,7 +21,7 @@ public class BankDatabaseServices {
 	}
 
 	void setName(Account acc) {
-		ScannerUtil.scanner.nextLine(); // clear buffer
+		ScannerUtil.scanner.nextLine();
 		while (true) {
 			System.out.print("Enter your Name (First and Last): ");
 			String name = ScannerUtil.scanner.nextLine().trim();
@@ -174,7 +174,6 @@ public class BankDatabaseServices {
 
 		System.out.println("\n--- Last Transaction ---");
 		System.out.println("ID    Amount    Type       Date");
-		System.out.printf("%d   ₹%.2f   %-10s %s%n", acc.getTransactionID(), acc.getAmount(), acc.getTransactionType(),
-				acc.getDate());
+		System.out.printf("%d   ₹%.2f   %-10s %s%n", acc.getTransactionID(), acc.getAmount(), acc.getTransactionType(),acc.getDate());
 	}
 }
